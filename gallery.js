@@ -57,7 +57,7 @@ export function renderGallery() {
   }).join('');
   const counts = { card: k.cards.length, piece: k.pieces.length, board: k.boards.length };
   $('#gChips').innerHTML = Object.entries(KINDS_PLURAL).map(([f, label]) => `<button type="button" data-filter="${f}" aria-pressed="${st.filter === f}">${label}${f !== 'all' ? ` <span>${counts[f]}</span>` : ''}</button>`).join('');
-  $('#gGrid').innerHTML = tiles + `<button type="button" class="g-tile g-add" data-new aria-label="Make something new"><span class="g-art">${I.plus}</span><span class="g-cap"><b>New</b><small>card · piece · board</small></span></button>`;
+  $('#gGrid').innerHTML = tiles + `<button type="button" class="g-tile g-add" data-new><span class="g-art">${I.plus}</span><span class="g-cap"><b>New</b><small>card · piece · board</small></span></button>`;
   $('#gSelect').textContent = st.selecting ? 'Done' : 'Select';
   $('#gSelect').setAttribute('aria-pressed', st.selecting);
   renderSelbar();
